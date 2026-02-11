@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Expense Tracker | Add Expense</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Specific CSS for the Add Expense form card */
+        .add-expense-card {
+            max-width: 500px; /* Make the card slightly narrower */
+            margin: 32px auto;
+            padding: 32px;
+            background-color: rgba(255, 255, 255, 0.1); 
+            backdrop-filter: blur(4px);
+            border-radius: 16px;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .add-expense-header {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #d8b4fe;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #d8b4fe; /* Purple text for labels */
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-control, .form-select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.05); /* Light transparent background */
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #a855f7; /* Brighter purple border on focus */
+        }
+        
+        /* Specific styling for the Category dropdown (to look consistent) */
+       
+    /* ... (Existing styles remain above) ... */
+
+    /* Specific styling for the Category dropdown (to look consistent) */
+    .form-select {
+        appearance: none; 
+        background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="white"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" fill-rule="evenodd"></path></svg>');
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 1em;
+    }
+
+    /* --- FIX: Style for the Dropdown Options --- */
+    /* Target the option elements *within* the select box */
+    .form-select option {
+        /* Set a dark background for the options menu */
+        background-color: #1f1c2c; /* Matches the body background's dark base */
+        /* Set text color to white for visibility */
+        color: white; 
+        /* Ensure padding is consistent */
+        padding: 5px; 
+    }
+    
+    /* Optional: Style the selected option when the menu is closed */
+    .form-select option:checked {
+        background-color: #a855f7; /* Purple background for the currently selected item */
+    }
+
+    /* Adjustments for the placeholder text color */
+    ::placeholder {
+        color: #9ca3af; 
+        opacity: 1; 
+    }
+
+    /* ... (Remaining styles continue below) ... */
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <h1 class="logo">Student Expense Tracker</h1>
+            <div class="nav-links">
+                <a href="home.html"><i class="fas fa-home"></i> Home</a>
+                <a href="add_expense.html" class="nav-button active"><i class="fas fa-plus"></i> Add Expense</a>
+                <a href="summary.html"><i class="fas fa-chart-pie"></i> Summary</a>
+                <a href="index.html"><i class="fas fa-wallet"></i> Budget</a>
+                <a href="profile.html"><i class="fas fa-user-circle"></i> Profile</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <div class="add-expense-card">
+            <div class="add-expense-header">
+                <i class="fas fa-plus-circle mr-3"></i> Add New Expense
+            </div>
+            <p class="subtitle" style="margin-bottom: 24px;">Track your spending easily</p>
+
+            <form id="add-expense-form">
+                
+                <div class="form-group">
+                    <label for="amount">Amount (₹) *</label>
+                    <input type="number" id="amount" class="form-control" placeholder="Enter amount" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <select id="category" class="form-select" required>
+                        <option value="" disabled selected>Select a category</option>
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Stationery">Stationery</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Books">Books</option>
+                        <option value="Fees">Fees & Tuition</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description" class="form-control" rows="3" placeholder="e.g., Lunch at college canteen" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date *</label>
+                    <input type="date" id="date" class="form-control" value="2025-11-04" required> 
+                </div>
+
+                <button type="submit" class="add-expense-btn">
+                    <i class="fas fa-plus"></i> Add Expense
+                </button>
+            </form>
+        </div>
+        
+    </main>
+
+    <script src="add_expense_script.js"></script>
+</body>
+</html>

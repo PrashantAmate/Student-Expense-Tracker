@@ -1,0 +1,275 @@
+/* Custom Fonts and Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #fff;
+    /* Background Gradient matching the screenshot */
+    background-image: linear-gradient(135deg, #1f1c2c, #3f2a5a, #5a2e6f);
+    min-height: 100vh;
+}
+
+/* --- Header & Navigation --- */
+
+.header {
+    /* Header Gradient */
+    background-image: linear-gradient(to right, #6b21a8, #c026d3);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.navbar {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 16px;
+    height: 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.nav-links a {
+    color: inherit;
+    text-decoration: none;
+    padding: 8px 0;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.nav-links a:hover {
+    color: #e9d5ff; /* Lighter purple on hover */
+}
+
+.nav-button.active {
+    background-color: #fff;
+    color: #6b21a8; /* Purple text */
+    border-radius: 9999px; /* Full rounded corners */
+    padding: 4px 12px;
+}
+
+/* --- Main Content Layout --- */
+
+.container {
+    max-width: 768px; /* max-w-3xl equivalent */
+    margin: 32px auto;
+    padding: 0 16px;
+}
+
+/* General Card Styling */
+.card {
+    background-color: rgba(255, 255, 255, 0.1); /* White/10 opacity */
+    backdrop-filter: blur(4px);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #d8b4fe; /* Purple-300 equivalent */
+    margin-bottom: 1rem;
+}
+
+.card-header .icon {
+    margin-right: 12px;
+}
+
+.subtitle {
+    color: #d1d5db; /* Gray-300 equivalent */
+    margin-bottom: 16px;
+}
+
+.bold {
+    font-weight: bold;
+}
+
+/* --- Monthly Budget Card --- */
+
+.input-group {
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.input-label {
+    color: #9ca3af; /* Gray-400 */
+    margin-right: 16px;
+}
+
+.budget-input {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.25rem;
+    padding: 0;
+    outline: none;
+}
+
+.set-budget-btn {
+    background-color: #9333ea; /* Purple-600 */
+    color: white;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s;
+}
+
+.set-budget-btn:hover {
+    background-color: #7e22ce; /* Purple-700 */
+}
+
+/* --- Spending Progress --- */
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.progress-amount {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.total-budget {
+    color: #9ca3af; /* Gray-400 */
+}
+
+.progress-bar-container {
+    height: 16px;
+    background-color: #4b5563; /* Gray-700 */
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    height: 100%;
+    /* Progress Bar Gradient (from-pink-500 to-red-500) */
+    background-image: linear-gradient(to right, #ec4899, #ef4444);
+    transition: width 0.3s;
+}
+
+.progress-details {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    margin-top: 8px;
+}
+
+.dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.spent-dot {
+    background-color: #ef4444; /* Red-500 */
+}
+
+.remaining-amount {
+    color: #4ade80; /* Green-400 */
+}
+
+/* --- Status Message --- */
+
+.status-message {
+    background-color: rgba(234, 179, 8, 0.3); /* Yellow-600/30 */
+    border: 1px solid rgba(251, 191, 36, 0.5); /* Yellow-500/50 */
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.status-message .icon {
+    margin-right: 12px;
+}
+
+/* --- Budget Status Grid --- */
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    text-align: center;
+}
+
+.status-card {
+    padding: 16px;
+    border-radius: 12px;
+}
+
+.status-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.status-label {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.status-sub {
+    font-size: 0.75rem;
+    color: #d1d5db; /* Gray-300 */
+    margin-top: 4px;
+}
+
+/* Specific Card Colors */
+.days-remaining {
+    background-color: rgba(37, 99, 235, 0.3); /* Blue-600/30 */
+}
+.days-remaining .status-label {
+    color: #93c5fd; /* Blue-300 */
+}
+
+.daily-average {
+    background-color: rgba(234, 88, 12, 0.3); /* Orange-600/30 */
+}
+.daily-average .status-label {
+    color: #fdba74; /* Orange-300 */
+}
+
+.daily-limit {
+    background-color: rgba(22, 163, 74, 0.3); /* Green-600/30 */
+}
+.daily-limit .status-label {
+    color: #86efac; /* Green-300 */
+}

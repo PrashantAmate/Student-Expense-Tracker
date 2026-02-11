@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Expense Tracker | Profile</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Specific CSS for the Profile Screen */
+        .profile-card {
+            max-width: 500px;
+            margin: 32px auto;
+            padding: 32px;
+            /* Gradient background for the profile card matching the screenshot */
+            background-image: linear-gradient(135deg, #a855f7, #ec4899);
+            border-radius: 16px;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .profile-header {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-header .icon {
+            margin-right: 8px;
+        }
+
+        .profile-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 32px;
+            font-size: 0.9rem;
+        }
+
+        .avatar-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 32px;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: white;
+            color: #a855f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            border: 4px solid #fff;
+        }
+
+        .online-dot {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 15px;
+            height: 15px;
+            background-color: #10b981; /* Green */
+            border-radius: 50%;
+            border: 3px solid #fff;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .stat-box {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 16px;
+            border-radius: 12px;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 1.1rem;
+            font-weight: bold;
+            display: block;
+            margin-top: 4px;
+        }
+
+        /* --- Input Fields --- */
+        .info-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        
+        .info-group label {
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .info-group .info-field {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        /* Verification Status */
+        .email-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .verified-badge {
+            background-color: #10b981; /* Green */
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        /* --- Buttons --- */
+        
+        /* ... (Existing styles remain above) ... */
+
+        /* --- Buttons --- */
+        .edit-btn, .logout-btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-size: 1.125rem;
+            font-weight: bold;
+            margin-top: 16px;
+            color: white; /* Ensure text is white for the gradient background */
+            transition: opacity 0.2s;
+        }
+
+        .edit-btn, .logout-btn {
+            /* Applying the same gradient background to both buttons */
+            background-image: linear-gradient(to right, #a855f7, #ec4899); 
+        }
+
+        /* Add margin between the two buttons */
+        .logout-btn {
+            margin-top: 12px; 
+            /* We will rely on JavaScript to visually distinguish the 'Save' state */
+        }
+        
+        .edit-btn:hover, .logout-btn:hover {
+            opacity: 0.9;
+        }
+
+    
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <h1 class="logo">Student Expense Tracker</h1>
+            <div class="nav-links">
+                <a href="home.html"><i class="fas fa-home"></i> Home</a>
+                <a href="add_expense.html"><i class="fas fa-plus"></i> Add Expense</a>
+                <a href="summary.html"><i class="fas fa-chart-pie"></i> Summary</a>
+                <a href="index.html"><i class="fas fa-wallet"></i> Budget</a>
+                <a href="profile.html" class="nav-button active"><i class="fas fa-user-circle"></i> Profile</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <div class="profile-card">
+            
+            <div class="profile-header">
+                <i class="fas fa-user-circle icon"></i> User Profile
+            </div>
+            <p class="profile-subtitle">Manage your account information</p>
+
+            <div class="avatar-container">
+                <div class="avatar">AP</div>
+                <div class="online-dot"></div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <i class="fas fa-calendar-alt stat-icon"></i> Member Since
+                    <span class="stat-value">Sep 2024</span>
+                </div>
+                <div class="stat-box">
+                    <i class="fas fa-exchange-alt stat-icon"></i> Transactions
+                    <span class="stat-value">142</span>
+                </div>
+            </div>
+
+            <form id="profile-form">
+                
+                <div class="info-group">
+                    <label for="name"><i class="fas fa-user"></i> Name</label>
+                    <input type="text" id="name" class="info-field" value="Arjun Patil" readonly>
+                </div>
+
+                <div class="info-group">
+                    <label for="college"><i class="fas fa-university"></i> College</label>
+                    <input type="text" id="college" class="info-field" value="Dr DY Patil Institute of Technology" readonly>
+                </div>
+
+                <div class="info-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                    <div class="email-status">
+                         <input type="email" id="email" class="info-field" value="arjun.patil@dypvp.edu.in" readonly>
+                         <span class="verified-badge">Verified</span>
+                    </div>
+                </div>
+                
+                <button type="button" class="edit-btn" id="edit-profile-btn"><i class="fas fa-edit"></i> Edit Profile</button>
+                <button type="button" class="logout-btn" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+
+            </form>
+        </div>
+        
+    </main>
+
+    <script src="profile_script.js"></script>
+</body>
+</html>

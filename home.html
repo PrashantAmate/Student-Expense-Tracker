@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Expense Tracker | Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Add specific styles for the home screen colors/layout that are unique */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .summary-card {
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+            color: #fff;
+        }
+
+        .total-expenses {
+            /* Gradient matching the red/pink in the screenshot */
+            background-image: linear-gradient(135deg, #ef4444, #f43f5e);
+        }
+
+        .remaining-balance {
+            /* Gradient matching the green in the screenshot */
+            background-image: linear-gradient(135deg, #10b981, #34d399);
+        }
+
+        .summary-title {
+            display: flex;
+            align-items: center;
+            font-size: 0.875rem;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+
+        .summary-value {
+            font-size: 2.5rem; /* Large font size for the amount */
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .summary-detail {
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        /* Transaction List */
+        .transactions-section {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .transactions-header {
+            display: flex;
+            align-items: center;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #d8b4fe;
+            margin-bottom: 24px;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-details h4 {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .transaction-meta {
+            font-size: 0.875rem;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+
+        .transaction-category {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            opacity: 0.9;
+            margin-right: 8px;
+        }
+        
+        /* Category Colors matching the screenshot */
+        .cat-food { background-color: #fca5a5; color: #7f1d1d; } /* Red/Pink */
+        .cat-travel { background-color: #93c5fd; color: #1e40af; } /* Blue */
+        .cat-stationery { background-color: #d8b4fe; color: #581c87; } /* Purple */
+        .cat-entertainment { background-color: #fde047; color: #854d0e; } /* Yellow */
+        .cat-books { background-color: #a7f3d0; color: #065f46; } /* Teal/Green */
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <h1 class="logo">Student Expense Tracker</h1>
+           <div class="nav-links">
+    <a href="home.html" class="nav-button active"><i class="fas fa-home"></i> Home</a>
+    <a href="add_expense.html"><i class="fas fa-plus"></i> Add Expense</a>
+    <a href="summary.html"><i class="fas fa-chart-pie"></i> Summary</a>
+    <a href="index.html"><i class="fas fa-wallet"></i> Budget</a> 
+    <a href="profile.html"><i class="fas fa-user-circle"></i> Profile</a>
+</div>
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <div class="summary-grid">
+            
+            <div class="summary-card total-expenses">
+                <p class="summary-title"><i class="fas fa-chart-line mr-2"></i> Total Expenses <br> This month</p>
+                <p class="summary-value" id="total-expenses-value">₹8,450</p>
+                <p class="summary-detail">
+                    <i class="fas fa-arrow-up"></i>
+                    <span id="expense-change">+12%</span> from last month
+                </p>
+            </div>
+
+            <div class="summary-card remaining-balance">
+                <p class="summary-title"><i class="fas fa-wallet mr-2"></i> Remaining Balance</p>
+                <p class="summary-value" id="remaining-balance-value">₹6,550</p>
+                <p class="summary-detail">
+                    <i class="fas fa-arrow-down"></i>
+                    <span id="balance-percent">44%</span> of ₹15,000 budget remaining
+                </p>
+            </div>
+
+        </div>
+
+        <div class="transactions-section">
+            <h3 class="transactions-header">
+                <i class="fas fa-bolt mr-3"></i> Recent Transactions
+            </h3>
+            
+            <div id="transactions-list">
+                </div>
+        </div>
+        
+    </main>
+
+    <script src="home_script.js"></script>
+</body>
+</html>

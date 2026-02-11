@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Expense Tracker | Budget</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cdnjs.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <h1 class="logo">Student Expense Tracker</h1>
+            <div class="nav-links">
+    <a href="home.html"><i class="fas fa-home"></i> <span>Home</span></a>
+    <a href="add_expense.html"><i class="fas fa-plus"></i> <span>Add Expense</span></a>
+    <a href="summary.html"><i class="fas fa-chart-pie"></i> <span>Summary</span></a>
+    <a href="index.html" class="nav-button active"><i class="fas fa-wallet"></i> <span>Budget</span></a> 
+    <a href="profile.html"><i class="fas fa-user-circle"></i> <span>Profile</span></a>
+</div>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <div class="card monthly-budget">
+            <div class="card-header">
+                <i class="fas fa-credit-card icon"></i>
+                <h2>Monthly Budget</h2>
+            </div>
+            <p class="subtitle">Set your spending limits</p>
+            <div class="input-group">
+                <span class="input-label">Total Monthly Budget (₹)</span>
+                <input type="number" id="monthly-budget-input" value="15000" class="budget-input">
+                <button class="set-budget-btn"><i class="fas fa-cog"></i> Set Budget</button>
+            </div>
+        </div>
+
+        <div class="card spending-progress">
+            <div class="progress-header">
+                <div class="card-header">
+                    <i class="fas fa-chart-line icon"></i> Spending Progress
+                </div>
+                <span class="progress-amount"><span id="spent-amount">₹8,450</span> / <span class="total-budget">₹15,000</span></span>
+            </div>
+            
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar" style="width: 56.3%;"></div>
+            </div>
+
+            <div class="progress-details">
+                <p>
+                    <span class="dot spent-dot"></span>
+                    Spent: <span class="bold" id="spent-percent">56.3%</span>
+                </p>
+                <p>
+                    Remaining: <span class="bold remaining-amount" id="remaining-amount">₹6,550</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="status-message">
+            <i class="fas fa-clock icon"></i>
+            You've spent <span class="bold" id="status-percent">56.3%</span> of your monthly budget. 👍 You are on track!
+        </div>
+
+        <div class="card budget-status">
+            <div class="card-header">
+                <i class="fas fa-calendar-check icon"></i> Budget Status
+            </div>
+            <div class="status-grid">
+                <div class="status-card days-remaining">
+                    <p class="status-value" id="days-remaining">14</p>
+                    <p class="status-label">Days Remaining</p>
+                    <p class="status-sub">Until month end</p>
+                </div>
+                <div class="status-card daily-average">
+                    <p class="status-value" id="daily-avg">₹498</p>
+                    <p class="status-label">Daily Average Spend</p>
+                    <p class="status-sub">Current rate</p>
+                </div>
+                <div class="status-card daily-limit">
+                    <p class="status-value" id="daily-limit">₹468</p>
+                    <p class="status-label">Recommended Daily Limit</p>
+                    <p class="status-sub">Stay within budget</p>
+                </div>
+            </div>
+        </div>
+        
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
